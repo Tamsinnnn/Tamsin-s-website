@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tong Xue | 27Fall Applicant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        :root {
+            --paper: #F7F5F2;
+            --card: #ffffff;
+            --accent: #9AA3B8;
+            --text: #3C3A39;
+            --sub: #787573;
+            --border: #E5E1DC;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--text);
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 3rem 1.2rem;
+            line-height: 1.7;
+            animation: pageLoad 1.2s ease-out;
+        }
+
+        @keyframes pageLoad {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 语言切换 */
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 99;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: white;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* 标题 */
+        .hero {
+            text-align: center;
+            margin: 2rem 0 4rem;
+            opacity: 0;
+            animation: heroFade 1.4s ease 0.2s forwards;
+        }
+
+        @keyframes heroFade {
+            to { opacity: 1; }
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtext {
+            font-size: 15px;
+            color: var(--sub);
+        }
+
+        /* 导航 */
+        .nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .nav-btn {
+            padding: 9px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        }
+
+        /* 页面 */
+        .section {
+            display: none;
+            margin-bottom: 4rem;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .section.active {
+            display: block;
+            animation: sectionFade 0.6s ease forwards;
+        }
+
+        @keyframes sectionFade {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heading {
+            font-size: 19px;
+            font-weight: 500;
+            margin-bottom: 1.4rem;
+            padding-left: 10px;
+            border-left: 3px solid var(--accent);
+        }
+
+        /* 时间线样式 */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-top: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -30px;
+            top: 12px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.4rem 1.6rem;
+            border: 1px solid var(--border);
+            transition: all 0.28s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+        }
+
+        .date {
+            font-size: 13px;
+            color: var(--sub);
+            margin-bottom: 5px;
+        }
+
+        .detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            font-size: 14px;
+            color: var(--sub);
+            margin-top: 6px;
+        }
+
+        .detail.open {
+            max-height: 300px;
+            margin-top: 10px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .cn { display: none; }
+        .en { display: block; }
+
+        @media (max-width: 650px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 语言按钮 -->
+<div class="lang-switch">
+    <button class="lang-btn" onclick="switchLang('en')">English</button>
+    <button class="lang-btn" onclick="switchLang('cn')">中文</button>
+</div>
+
+<!-- 标题 -->
+<div class="hero">
+    <div class="name en">Tong Xue</div>
+    <div class="name cn">薛 童</div>
+    <div class="subtext en">17 · 27Fall Applicant · Business & Creation</div>
+    <div class="subtext cn">17岁 · 27Fall 申请者 · 商科与创作</div>
+</div>
+
+<!-- 导航 -->
+<div class="nav">
+    <button class="nav-btn" onclick="openTab('home')">Home</button>
+    <button class="nav-btn" onclick="openTab('about')">About</button>
+    <button class="nav-btn" onclick="openTab('exp')">Timeline</button>
+    <button class="nav-btn" onclick="openTab('skills')">Skills</button>
+    <button class="nav-btn" onclick="openTab('interest')">Interest</button>
+    <button class="nav-btn" onclick="openTab('contact')">Contact</button>
+</div>
+
+<!-- ================== 首页 ================== -->
+<div class="section active" id="home">
+    <div class="heading en">Home</div>
+    <div class="heading cn">首页</div>
+    <div class="card">
+        <p class="en">17 years old | 27Fall University Applicant<br>Passionate about Business, Marketing, New Media, and IP Creation.<br>Experienced in leadership, creation, operation, cross-cultural communication, and social service.</p>
+        <p class="cn">17岁｜27Fall大学申请者<br>热爱商科、市场营销、新媒体与IP创作<br>拥有领导力、创作、运营、跨文化交流与社会服务经验</p>
+    </div>
+</div>
+
+<!-- ================== About ================== -->
+<div class="section" id="about">
+    <div class="heading en">About Me</div>
+    <div class="heading cn">关于我</div>
+    <div class="card">
+        <p class="en">My name is Tong Xue, a 17-year-old 27Fall applicant. I have strong enthusiasm for business, especially marketing, new media, brand planning, and IP creation. I am a responsible, creative, and proactive learner with rich experience in leadership, project execution, cross-cultural communication, and social service.</p>
+        <p class="cn">我是薛童，17岁，27Fall申请者。我对商科、市场营销、新媒体、品牌策划与IP创作充满热情。我具备责任心、创造力与行动力，拥有丰富的领导力、项目执行、跨文化交流与社会服务经验。</p>
+    </div>
+</div>
+
+<!-- ================== 时间线经历 ================== -->
+<div class="section" id="exp">
+    <div class="heading en">Experience Timeline</div>
+    <div class="heading cn">活动时间线</div>
+
+    <div class="timeline">
+        <!-- 2026 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2026.05.30</div>
+                <div class="date cn">2026.05.30</div>
+                <p class="en">Beijing Exhibition</p>
+                <p class="cn">国内会展·北京参展</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2026.03.22</div>
+                <div class="date cn">2026.03.22</div>
+                <p class="en">Italy Exchange - Reception</p>
+                <p class="cn">意大利交换·接待活动</p>
+                <div class="detail">
+                    <p class="en">2 receptions & 2 student exchanges</p>
+                    <p class="cn">2次接待 / 2次校际互换</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2025 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.10.18</div>
+                <div class="date cn">2025.10.18</div>
+                <p class="en">Chengdu Exhibition</p>
+                <p class="cn">国内会展·成都参展</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.09.26</div>
+                <div class="date cn">2025.09.26</div>
+                <p class="en">Italy Exchange Program - Visit</p>
+                <p class="cn">意大利交换项目·出访</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.09.11</div>
+                <div class="date cn">2025.09.11</div>
+                <p class="en">Mikihouse Japan Spring Selection</p>
+                <p class="cn">Mikihouse日本春季选品展</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.09.01</div>
+                <div class="date cn">2025.09.01</div>
+                <p class="en">Art Club Leader</p>
+                <p class="cn">艺术社社团负责人</p>
+                <div class="detail">
+                    <p class="en">Co-organized art installation exhibition at school</p>
+                    <p class="cn">与社员共同策划校内装置展览</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.07.03</div>
+                <div class="date cn">2025.07.03</div>
+                <p class="en">2nd Prize - School Go Competition</p>
+                <p class="cn">校园围棋比赛·第二名</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.05.10</div>
+                <div class="date cn">2025.05.10</div>
+                <p class="en">Italy Exchange Program - Visit</p>
+                <p class="cn">意大利交换项目·出访</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.05</div>
+                <div class="date cn">2025.05</div>
+                <p class="en">1st Runner-up - 4x100m Relay</p>
+                <p class="cn">校运会4×100米·亚军</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2025.01.07</div>
+                <div class="date cn">2025.01.07</div>
+                <p class="en">Rural Girls Donation Project</p>
+                <p class="cn">乡村女童捐款项目</p>
+            </div>
+        </div>
+
+        <!-- 2024 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2024 - 2026</div>
+                <div class="date cn">2024 - 2026</div>
+                <p class="en">New Media & Product Operation</p>
+                <p class="cn">新媒体运营 & 产品运营</p>
+                <div class="detail">
+                    <p class="en">Total views over 400,000</p>
+                    <p class="cn">累计浏览量超40万</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2024 - 2027</div>
+                <div class="date cn">2024 - 2027</div>
+                <p class="en">Class Monitor</p>
+                <p class="cn">班长</p>
+            </div>
+        </div>
+
+        <!-- 2022 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <div class="date en">2022.08.23</div>
+                <div class="date cn">2022.08.23</div>
+                <p class="en">Chongqing Mountain Fires - Volunteer</p>
+                <p class="cn">重庆山火·物资捐赠志愿者</p>
+            </div>
+        </div>
+
+        <!-- 无时间补充项目 -->
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <p class="en">School Art Exhibition (Grade 10)</p>
+                <p class="cn">学校艺术展（高一上）</p>
+                <div class="detail">
+                    <p class="en">Created installation: Three forms of the sea, representing three life states</p>
+                    <p class="cn">艺术装置：三种海，代表人生三种状态</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <p class="en">Volleyball Competition</p>
+                <p class="cn">排球比赛</p>
+                <div class="detail">
+                    <p class="en">Developed strong interest in volleyball</p>
+                    <p class="cn">虽未获奖，但培养了浓厚兴趣</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <p class="en">IP Derivatives Full-process Creation</p>
+                <p class="cn">IP衍生内容全流程制作</p>
+                <div class="detail">
+                    <p class="en">3 offline sales, 2 consignments, 5 online sales, own online shop</p>
+                    <p class="cn">3线下/2寄售/5线上/独立网店</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="card" onclick="toggle(this)">
+                <p class="en">Social Media Content Creation</p>
+                <p class="cn">社交媒体内容创作</p>
+                <div class="detail">
+                    <p class="en">Single video: 3,000,000+ views & 200,000+ likes</p>
+                    <p class="cn">单条视频：300万播放 / 20万点赞</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ================== 技能 ================== -->
+<div class="section" id="skills">
+    <div class="heading en">Skills & Highlights</div>
+    <div class="heading cn">能力与亮点</div>
+    <div class="grid">
+        <div class="card en">Leadership</div><div class="card cn">领导力</div>
+        <div class="card en">Business Operation</div><div class="card cn">商科运营</div>
+        <div class="card en">New Media & Content</div><div class="card cn">新媒体与内容</div>
+        <div class="card en">IP & Product Design</div><div class="card cn">IP与产品设计</div>
+        <div class="card en">Cross-cultural Communication</div><div class="card cn">跨文化交流</div>
+        <div class="card en">Social Service</div><div class="card cn">社会服务</div>
+        <div class="card en">Art & Sports</div><div class="card cn">艺术与体育</div>
+        <div class="card en">Project Execution</div><div class="card cn">项目执行</div>
+    </div>
+</div>
+
+<!-- ================== 兴趣 ================== -->
+<div class="section" id="interest">
+    <div class="heading en">Academic Interest</div>
+    <div class="heading cn">专业兴趣</div>
+    <div class="card">
+        <p class="en">I have a strong passion for business. My focused areas include Marketing, New Media Operation, Product Management, Brand Design, Business Planning, and IP Creation.</p>
+        <p class="cn">我对商科有浓厚兴趣，专注方向包括市场营销、新媒体运营、产品管理、品牌设计、商业策划与IP创作。</p>
+    </div>
+</div>
+
+<!-- ================== 联系方式 ================== -->
+<div class="section" id="contact">
+    <div class="heading en">Contact</div>
+    <div class="heading cn">联系方式</div>
+    <div class="card">
+        Email: xuetong_0507@qq.com
+    </div>
+</div>
+
+<script>
+    // 切换页面
+    function openTab(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    // 展开详情
+    function toggle(el) {
+        const d = el.querySelector('.detail');
+        if(d) d.classList.toggle('open');
+    }
+
+    // 双语切换
+    function switchLang(lang) {
+        if(lang === 'en') {
+            document.querySelectorAll('.en').forEach(e=>e.style.display='block');
+            document.querySelectorAll('.cn').forEach(e=>e.style.display='none');
+        } else {
+            document.querySelectorAll('.en').forEach(e=>e.style.display='none');
+            document.querySelectorAll('.cn').forEach(e=>e.style.display='block');
+        }
+    }
+</script>
+
+</body>
+</html>
